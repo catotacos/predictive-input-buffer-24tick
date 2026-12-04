@@ -6756,7 +6756,7 @@ namespace {
             };
             if (url.empty()) {
                 auto res = web::WebRequest()
-                    .timeout(std::chrono::seconds(15))
+                    .timeout(asp::Duration::fromSecs(15))
                     .userAgent("ClickBeforeFrames")
                     .header("Accept", "application/vnd.github+json")
                     .getSync(RELEASE_API);
@@ -6773,7 +6773,7 @@ namespace {
                 return fail("The latest release has no .geode file yet.");
             }
             auto file = web::WebRequest()
-                .timeout(std::chrono::seconds(120))
+                .timeout(asp::Duration::fromSecs(120))
                 .userAgent("ClickBeforeFrames")
                 .followRedirects(true)
                 .getSync(url);
@@ -6829,7 +6829,7 @@ namespace {
         // popup said "v2.97 is out" and the install then found only v2.95)
         std::thread([] {
             auto res = web::WebRequest()
-                .timeout(std::chrono::seconds(10))
+                .timeout(asp::Duration::fromSecs(10))
                 .userAgent("ClickBeforeFrames")
                 .header("Accept", "application/vnd.github+json")
                 .getSync(RELEASE_API);
@@ -6852,7 +6852,7 @@ namespace {
             if (latest.isErr()) {
                 // a release named something else: the version inside its .geode decides
                 auto file = web::WebRequest()
-                    .timeout(std::chrono::seconds(60))
+                    .timeout(asp::Duration::fromSecs(60))
                     .userAgent("ClickBeforeFrames")
                     .followRedirects(true)
                     .getSync(url);
